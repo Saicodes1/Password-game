@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card conjure">
+  <h2>Conjure the Password — {{ level }}</h2>
+  <p class="muted">Type a password and press Enter (or click Check). You will see one constraint violation at a time.</p>
+
+
+
+  <div class="input-wrap">
+    <input id="passwordInput" type="password" placeholder="Type your password..." autocomplete="new-password" />
+    <button id="checkBtn" class="btn">Check</button>
+  </div>
+
+  <div id="feedback" class="feedback">
+    <!-- incremental hint appears here -->
+  </div>
+
+  <div id="attemptLog" class="attempt-log">
+    <h3>Attempts</h3>
+    <ol id="attemptsList"></ol>
+  </div>
+</section>
+
+<script>
+  window.GAME = { level: "{{ level.lower() }}" };
+</script>
+{% endblock %}

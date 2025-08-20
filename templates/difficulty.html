@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Welcome — choose your difficulty</h2>
+  <p class="muted">Points: <strong>{{ points }}</strong> | Attempts: <strong>{{ attempts }}</strong></p>
+  <div class="levels">
+    <a class="level easy" href="{{ url_for('play', level='easy') }}">Easy (5 pts)</a>
+    <a class="level medium" href="{{ url_for('play', level='medium') }}">Medium (10 pts)</a>
+    <a class="level hard" href="{{ url_for('play', level='hard') }}">Hard (15 pts)</a>
+  </div>
+  <p class="muted">Constraints are hidden — type a password on the next page. You will see only one hint at a time.</p>
+</section>
+{% endblock %}

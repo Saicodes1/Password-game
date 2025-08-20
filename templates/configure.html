@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Configure Difficulties</h2>
+  <form method="post" class="form">
+    {% for level in ['easy','medium','hard'] %}
+      {% set s = settings_map.get(level) %}
+      <fieldset>
+        <legend style="text-transform:capitalize">{{ level }}</legend>
+        <label>Password length
+          <input type="number" name="{{ level }}_length" min="1" max="32" value="{{ s.length if s else (4 if level!='hard' else 6) }}">
+        </label>
+        <label>Pool size (characters shown)
+          <input type="number" name="{{ level }}_pool" min="1" max="64" value="{{ s.pool_size if s else (10 if level!='hard' else 18) }}">
+        </label>
+        <label>Character set (all chars to pick from)
+          <input name="{{ level }}_charset" value="{{ s.charset if s else 'abcdefghijklmnopqrstuvwxyz' }}">
+          <small class="muted">Type characters directly (eg. abc... or include uppercase, digits, symbols).</small>
+        </label>
+      </fieldset>
+    {% endfor %}
+    <button class="btn" type="submit">Save settings</button>
+  </form>
+</section>
+{% endblock %}
